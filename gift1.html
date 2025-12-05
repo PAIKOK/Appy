@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift 1 - Virtual Bouquet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #d32f2f 0%, #c2185b 50%, #7b1fa2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ornament {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #c92a2a);
+            border-radius: 50%;
+            top: 20px;
+            right: 100px;
+            animation: swing 3s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .ornament::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 10px;
+            background: #8b7355;
+            border-radius: 2px;
+        }
+
+        @keyframes swing {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(5deg);
+            }
+
+            75% {
+                transform: rotate(-5deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #c2185b;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        .message {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .message p {
+            margin-bottom: 15px;
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.6);
+        }
+
+        .button-container {
+            text-align: center;
+        }
+
+        .flowers {
+            position: absolute;
+            font-size: 80px;
+            animation: float 3s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .flowers-1 {
+            bottom: 20px;
+            right: 30px;
+        }
+
+        .flowers-2 {
+            top: 100px;
+            left: 50px;
+            font-size: 70px;
+            animation-delay: 0.5s;
+        }
+
+        .flowers-3 {
+            bottom: 150px;
+            left: 80px;
+            font-size: 60px;
+            animation-delay: 1s;
+        }
+
+        .flowers-4 {
+            top: 200px;
+            right: 100px;
+            font-size: 65px;
+            animation-delay: 1.5s;
+        }
+
+        .flowers-5 {
+            bottom: 80px;
+            right: 150px;
+            font-size: 55px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .bg-flower {
+            position: absolute;
+            opacity: 0.3;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4757;
+            font-size: 20px;
+            animation: heartFloat 4s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+
+            .message {
+                font-size: 1em;
+            }
+
+            .flowers {
+                font-size: 60px;
+            }
+
+            .flowers-2,
+            .flowers-3,
+            .flowers-4,
+            .flowers-5 {
+                font-size: 50px;
+            }
+
+            .bg-flower {
+                opacity: 0.2;
+            }
+
+            .ornament {
+                right: 50px;
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .button {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+
+            .flowers {
+                font-size: 50px;
+            }
+
+            .flowers-2,
+            .flowers-3,
+            .flowers-4,
+            .flowers-5 {
+                display: none;
+            }
+
+            .bg-flower {
+                opacity: 0.15;
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ornament"></div>
+
+    <div class="container">
+        <h1>Tadaaa...</h1>
+        <h2>your virtual bouquet!</h2>
+
+        <div class="message">
+            <p><strong>Fun Flower fact:</strong> A a little reason why you're sweet:</p>
+            <p><strong>• For always</strong> taking care of me and not just me but everyone else around us.</p>
+            <p><strong>• For standing</strong> by us both in hard times and staying by us in the fun times.</p>
+            <p><strong>• For always</strong> helping me even when I'm annoying, knowing well that I'm the only one that
+                you'll actually help.</p>
+            <p><strong>• For putting</strong> up with me even after everyone else would've given up on me.
+                <strong>You're the only one that stuck around.</strong>
+            </p>
+        </div>
+
+        <div class="button-container">
+            <button class="button" onclick="window.location.href='enter.html'">Go back to Gift Room</button>
+        </div>
+    </div>
+
+    <div class="flowers flowers-1">💐</div>
+    <div class="flowers flowers-2">🌹</div>
+    <div class="flowers flowers-3">🌸</div>
+    <div class="flowers flowers-4">🌺</div>
+    <div class="flowers flowers-5">🌻</div>
+
+    <script>
+        // Create rotating background flowers
+        const bgFlowers = ['🌹', '🌸', '🌺', '🌻', '🌷', '💐', '🏵️'];
+        for (let i = 0; i < 15; i++) {
+            const flower = document.createElement('div');
+            flower.className = 'bg-flower';
+            flower.innerHTML = bgFlowers[Math.floor(Math.random() * bgFlowers.length)];
+            flower.style.fontSize = (Math.random() * 40 + 60) + 'px';
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.top = Math.random() * 100 + '%';
+            flower.style.animationDuration = (Math.random() * 20 + 15) + 's';
+            flower.style.animationDelay = (Math.random() * 5) + 's';
+            document.body.appendChild(flower);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Add sparkle effect on page load
+        const container = document.querySelector('.container');
+        container.style.animation = 'fadeIn 1s ease-in';
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9) translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

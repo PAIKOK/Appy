@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Evasive Prank</title>
+
+    <style>
+        /* ---------------------------------------------------- */
+        /* --- CSS STYLES --- */
+        /* ---------------------------------------------------- */
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #880022 0%, #B80033 100%);
+            color: white;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            z-index: 10;
+            padding: 20px;
+            max-width: 90%;
+            /* Ensure the container is positioned relative to body/viewport for button placement */
+            position: relative;
+        }
+
+        /* --- Main Text/Countdown Display --- */
+        .main-text {
+            font-size: 3em;
+            font-weight: 900;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+
+        /* Styling for the animated counting number */
+        #countdown-display {
+            display: inline-block;
+            min-width: 1em;
+            font-size: 2em;
+            transition: transform 0.1s;
+        }
+
+        .count-animation {
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+        }
+
+        /* --- Heart Icon Styling (Unchanged) --- */
+        .heart-icon {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 50px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .heart-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: #FF69B4;
+            stroke: #880022;
+            stroke-width: 1.5;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 30px;
+            background: #EEDDFF;
+            border: 3px solid #AA88CC;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #AA88CC;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .ribbon::before {
+            left: -10px;
+        }
+
+        .ribbon::after {
+            right: -10px;
+        }
+
+
+        /* --- Evasive Button Styling --- */
+        .home-button-wrapper {
+            /* This div ensures the button is positioned relative to the viewport/body */
+            position: fixed;
+            top: 80%;
+            /* Initial placement */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.2s ease-out;
+            /* Smooth movement */
+            z-index: 20;
+            /* Ensure button is always on top */
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            color: #B80033;
+            background-color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            pointer-events: auto;
+            /* Ensure it is clickable if movement is disabled */
+        }
+
+        /* --- Confetti Styles (Unchanged) --- */
+        #confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .confetti {
+            position: absolute;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotateZ(360deg);
+            }
+        }
+
+        @keyframes wobble {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(50px) rotateZ(180deg);
+            }
+        }
+
+        /* --- Media Queries (Unchanged) --- */
+        @media (max-width: 768px) {
+            .main-text {
+                font-size: 2.2em;
+            }
+
+            .heart-icon {
+                width: 150px;
+                height: 150px;
+            }
+
+            .home-button {
+                font-size: 1em;
+                padding: 8px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-text {
+                font-size: 1.8em;
+            }
+
+            .heart-icon {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="confetti-container"></div>
+
+    <div class="container">
+        <h1 class="main-text" id="prank-text">
+            This website will self-destruct in <span id="countdown-display">3</span>
+        </h1>
+
+        <div class="heart-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <div class="ribbon"></div>
+        </div>
+    </div>
+
+    <div class="home-button-wrapper" id="evasive-button-wrapper">
+        <a href="index.html" class="home-button" id="home-button-link">← Back to Home Page</a>
+    </div>
+
+    <script>
+        // ----------------------------------------------------
+        // --- JAVASCRIPT ANIMATION, COUNTDOWN, AND BUTTON LOGIC ---
+        // ----------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Elements ---
+            const confettiContainer = document.getElementById('confetti-container');
+            const prankTextElement = document.getElementById('prank-text');
+            const countdownDisplay = document.getElementById('countdown-display');
+            const evasiveButtonWrapper = document.getElementById('evasive-button-wrapper');
+
+            let count = 3;
+
+            // --- Countdown Logic ---
+            function startCountdown() {
+                const countdownInterval = setInterval(() => {
+                    count--;
+
+                    if (count >= 1) {
+                        countdownDisplay.textContent = count;
+                        countdownDisplay.classList.remove('count-animation');
+                        void countdownDisplay.offsetWidth;
+                        countdownDisplay.classList.add('count-animation');
+                    } else if (count === 0) {
+                        clearInterval(countdownInterval);
+                        prankTextElement.innerHTML = 'This website will self-destruct in <span style="color:#FFB6C1;">1</span>... **just kidding, hehe.**';
+                    }
+                }, 1000);
+            }
+
+            setTimeout(startCountdown, 500);
+
+            // --- Evasive Button Logic ---
+
+            // Flag to track if the prank is active (after countdown is complete)
+            let buttonPrankActive = false;
+
+            // Start button prank after countdown is complete (3 seconds)
+            setTimeout(() => {
+                buttonPrankActive = true;
+            }, 3500); // 3 seconds for 3, 2, 1, plus 0.5s buffer
+
+            evasiveButtonWrapper.addEventListener('mouseover', () => {
+                if (!buttonPrankActive) return;
+
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                const buttonWidth = evasiveButtonWrapper.offsetWidth;
+                const buttonHeight = evasiveButtonWrapper.offsetHeight;
+
+                // Calculate new random position
+                // We ensure the button stays fully on screen by subtracting its size
+                const newX = Math.random() * (viewportWidth - buttonWidth);
+                const newY = Math.random() * (viewportHeight - buttonHeight);
+
+                // Apply new position
+                evasiveButtonWrapper.style.left = `${newX}px`;
+                evasiveButtonWrapper.style.top = `${newY}px`;
+
+                // Remove the centering transform and replace it with a fixed one for the new position
+                evasiveButtonWrapper.style.transform = `translate(0, 0)`;
+            });
+
+            // --- Confetti Animation Logic (Unchanged) ---
+            const confettiColors = ['#EEDDFF', '#FFB6C1', '#FF69B4', '#AA88CC', '#FFFFFF'];
+            const totalConfetti = 50;
+
+            function createConfettiPiece() {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti');
+
+                const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                const size = Math.random() * 8 + 4;
+
+                piece.style.backgroundColor = color;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size}px`;
+                piece.style.borderRadius = `${Math.random() > 0.5 ? '50%' : '2px'}`;
+
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.top = `${-20 - Math.random() * 10}px`;
+
+                const duration = Math.random() * 5 + 3;
+                const delay = Math.random() * 0.5;
+
+                piece.style.animation = `fall ${duration}s linear ${delay}s infinite, wobble ${duration / 2}s ease-in-out infinite alternate`;
+
+                return piece;
+            }
+
+            for (let i = 0; i < totalConfetti; i++) {
+                confettiContainer.appendChild(createConfettiPiece());
+            }
+        });
+    </script>
+</body>
+
+</html>

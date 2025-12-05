@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gift Room</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a0000 0%, #4a0a2e 50%, #c71585 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        h1 {
+            color: #ffe4e1;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .door-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            perspective: 1500px;
+            cursor: pointer;
+        }
+
+        .door-frame {
+            background: linear-gradient(to bottom, #8b4513 0%, #654321 100%);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .door-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 133.33%;
+        }
+
+        .door {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #ff69b4 0%, #ff1493 50%, #ff69b4 100%);
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8%;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .door.opening {
+            transform: rotateY(-105deg);
+        }
+
+        .door-panels {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 4%;
+        }
+
+        .panel {
+            background: linear-gradient(135deg, #ff1493 0%, #c71585 100%);
+            border: 3px solid #ff69b4;
+            border-radius: 8px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .door-knob {
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #ffd700 0%, #daa520 100%);
+            border-radius: 50%;
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .sign {
+            position: absolute;
+            top: -15%;
+            right: -10%;
+            background: linear-gradient(135deg, #fff 0%, #ffe4e1 100%);
+            padding: clamp(8px, 2vw, 15px);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: rotate(5deg);
+            border: 3px solid #ff69b4;
+        }
+
+        .sign-text {
+            color: #c71585;
+            font-weight: bold;
+            font-size: clamp(0.7rem, 2vw, 1rem);
+            white-space: nowrap;
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            border-left: clamp(8px, 2vw, 12px) solid transparent;
+            border-right: clamp(8px, 2vw, 12px) solid transparent;
+            border-top: clamp(10px, 2.5vw, 15px) solid #c71585;
+            margin: 5px auto 0;
+        }
+
+        .button {
+            margin-top: 2rem;
+            padding: 15px 40px;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: white;
+            background: linear-gradient(135deg, #ff1493 0%, #c71585 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        .button:active {
+            transform: translateY(-1px);
+        }
+
+        .sparkles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            opacity: 0;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .celebration-overlay.active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .sign {
+                top: -10%;
+                right: -5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>The Gift Room</h1>
+
+        <div class="door-container" id="doorContainer">
+            <div class="door-frame">
+                <div class="door-wrapper">
+                    <div class="door" id="door">
+                        <div class="door-panels">
+                            <div class="panel"></div>
+                            <div class="panel"></div>
+                            <div class="panel"></div>
+                            <div class="panel"></div>
+                        </div>
+                        <div class="door-knob"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="button" id="enterBtn">Enter Room</button>
+
+        <div class="sparkles" id="sparkles"></div>
+    </div>
+
+    <div class="celebration-overlay" id="celebrationOverlay"></div>
+
+    <script>
+        const doorContainer = document.getElementById('doorContainer');
+        const door = document.getElementById('door');
+        const enterBtn = document.getElementById('enterBtn');
+        const sparklesContainer = document.getElementById('sparkles');
+        const celebrationOverlay = document.getElementById('celebrationOverlay');
+
+        function createSparkles() {
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff1493', '#ffd700', '#ff69b4', '#00ffff', '#ff4500', '#9370db', '#32cd32', '#ff6347'];
+            const confettiCount = 150;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const animationDuration = 2 + Math.random() * 2;
+                const delay = Math.random() * 0.3;
+
+                confetti.style.backgroundColor = color;
+                confetti.style.left = left + '%';
+                confetti.style.top = '-20px';
+                confetti.style.animation = `confetti-fall ${animationDuration}s ease-in ${delay}s forwards`;
+
+                // Random shapes
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                } else {
+                    confetti.style.width = '15px';
+                    confetti.style.height = '6px';
+                }
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, (animationDuration + delay) * 1000);
+            }
+        }
+
+        function openDoor() {
+            door.classList.add('opening');
+
+            setTimeout(() => {
+                celebrationOverlay.classList.add('active');
+                createConfetti();
+
+                setTimeout(() => {
+                    window.location.href = 'enter.html';
+                }, 1500);
+            }, 800);
+        }
+
+        doorContainer.addEventListener('click', openDoor);
+        enterBtn.addEventListener('click', openDoor);
+
+        createSparkles();
+    </script>
+</body>
+
+</html>
